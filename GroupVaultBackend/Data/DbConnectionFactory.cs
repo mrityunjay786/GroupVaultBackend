@@ -1,0 +1,17 @@
+﻿using Npgsql;
+
+namespace GroupVaultBackend.Data
+{
+    public static class DbConnectionFactory
+    {
+        private const string ConnectionString =
+            "Host=localhost;Port=5432;Username=postgres;Password=Postgres;Database=audit_vault_db";
+
+        public static async Task<NpgsqlConnection> CreateOpenConnectionAsync()
+        {
+            var conn = new NpgsqlConnection(ConnectionString);
+            await conn.OpenAsync();
+            return conn;
+        }
+    }
+}
