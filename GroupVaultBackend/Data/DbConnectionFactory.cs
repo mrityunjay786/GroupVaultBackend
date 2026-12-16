@@ -13,5 +13,13 @@ namespace GroupVaultBackend.Data
             await conn.OpenAsync();
             return conn;
         }
+
+        // Naya simple synchronous method (File Upload aur aage ke clean methods ke liye)
+        public static NpgsqlConnection CreateOpenConnection()
+        {
+            var conn = new NpgsqlConnection(ConnectionString);
+            conn.Open();
+            return conn;
+        }
     }
 }
